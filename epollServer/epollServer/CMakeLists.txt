@@ -1,0 +1,11 @@
+aux_source_directory(. DIR_HELLO_SRCS)
+include_directories(${PROJECT_SOURCE_DIR}/db)
+include_directories(${PROJECT_SOURCE_DIR}/base/cMemory)
+include_directories(${PROJECT_SOURCE_DIR}/base/cLock)
+include_directories(${PROJECT_SOURCE_DIR}/base/Crc32)
+include_directories(${PROJECT_SOURCE_DIR}/connectpool)
+include_directories(${PROJECT_SOURCE_DIR}/threadpool)
+include_directories(${PROJECT_SOURCE_DIR}/coroutineScheduler/include)
+add_library(epollServer ${DIR_HELLO_SRCS})
+
+target_link_libraries(epollServer PUBLIC connectpool threadpool netListener db mycoroutine)
